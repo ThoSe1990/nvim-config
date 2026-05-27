@@ -195,6 +195,9 @@ local plugins = {
         "cpptools",
         "clang-format",
         "typescript-language-server",
+        "qmljs",
+        "javascript",
+        "typescript",
       }
     }
   },
