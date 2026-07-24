@@ -90,9 +90,12 @@ M.dap = {
 
     --git diffs 
     ["<leader>gdc"] = { "<cmd> DiffviewOpen <CR>", "Diffview open current changes" },
-    ["<leader>gdm"] = { "<cmd> DiffviewOpen origin/master...HEAD <CR>", "Diffview open master" },
-    ["<leader>gdn"] = { "<cmd> DiffviewOpen origin/main...HEAD <CR>", "Diffview open main" },
-    ["<leader>gdd"] = { "<cmd> DiffviewOpen origin/develop...HEAD <CR>", "Diffview open develop" },
+    ["<leader>gdm"] = { "<cmd> DiffviewOpen origin/master...HEAD -- %<CR>", "Diffview open master single file" },
+    ["<leader>gdM"] = { "<cmd> DiffviewOpen origin/master...HEAD <CR>", "Diffview open master entire tree" },
+    ["<leader>gdn"] = { "<cmd> DiffviewOpen origin/main...HEAD -- %<CR>", "Diffview open mai single filen" },
+    ["<leader>gdN"] = { "<cmd> DiffviewOpen origin/main...HEAD <CR>", "Diffview open main entire tree" },
+    ["<leader>gdd"] = { "<cmd> DiffviewOpen origin/develop...HEAD -- %<<CR>", "Diffview open develop single file" },
+    ["<leader>gdD"] = { "<cmd> DiffviewOpen origin/develop...HEAD <CR>", "Diffview open develop entire tree" },
 
     -- tabs
     ["<leader>tc"] = { "<cmd> tabclose <CR>", "Close tab" },
