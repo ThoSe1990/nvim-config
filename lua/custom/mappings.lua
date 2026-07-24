@@ -94,7 +94,7 @@ M.dap = {
     ["<leader>gdM"] = { "<cmd> DiffviewOpen origin/master...HEAD <CR>", "Diffview open master entire tree" },
     ["<leader>gdn"] = { "<cmd> DiffviewOpen origin/main...HEAD -- %<CR>", "Diffview open mai single filen" },
     ["<leader>gdN"] = { "<cmd> DiffviewOpen origin/main...HEAD <CR>", "Diffview open main entire tree" },
-    ["<leader>gdd"] = { "<cmd> DiffviewOpen origin/develop...HEAD -- %<<CR>", "Diffview open develop single file" },
+    ["<leader>gdd"] = { "<cmd> DiffviewOpen origin/develop...HEAD -- %<CR>", "Diffview open develop single file" },
     ["<leader>gdD"] = { "<cmd> DiffviewOpen origin/develop...HEAD <CR>", "Diffview open develop entire tree" },
 
     -- tabs
