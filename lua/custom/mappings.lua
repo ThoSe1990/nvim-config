@@ -92,6 +92,7 @@ M.dap = {
     ["<leader>gdc"] = { "<cmd> DiffviewOpen <CR>", "Diffview open current changes" },
     ["<leader>gdm"] = { "<cmd> DiffviewOpen origin/master...HEAD <CR>", "Diffview open master" },
     ["<leader>gdn"] = { "<cmd> DiffviewOpen origin/main...HEAD <CR>", "Diffview open main" },
+    ["<leader>gdd"] = { "<cmd> DiffviewOpen origin/develop...HEAD <CR>", "Diffview open develop" },
 
     -- tabs
     ["<leader>tc"] = { "<cmd> tabclose <CR>", "Close tab" },
