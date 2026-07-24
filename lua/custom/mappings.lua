@@ -100,8 +100,9 @@ M.dap = {
     -- tabs
     ["<leader>tc"] = { "<cmd> tabclose <CR>", "Close tab" },
     ["<leader>tl"] = { "<cmd> tabnext <CR>", "Next tab" },
+    ["<leader>tn"] = { "<cmd> tabnext <CR>", "Next tab" },
     ["<leader>th"] = { "<cmd> tabprev <CR>", "Prev tab" },
-    ["<leader>tn"] = { "<cmd> tabnew <CR>", "Open new tab" },
+    ["<leader>ta"] = { "<cmd> tabnew <CR>", "Open new tab" },
 
     -- buffer control
     ["<leader>bh"] = { "<cmd> bp <CR>", "Previous buffer" },
