@@ -84,7 +84,7 @@ local plugins = {
       null_ls.setup({
         sources = {
           null_ls.builtins.formatting.clang_format.with({
-            filetypes = { "c", "cpp", "h" },
+            filetypes = { "c", "cc", "cpp", "h", "hpp" },
           }),
         },
         on_attach = function(client, bufnr)

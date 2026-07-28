@@ -6,6 +6,14 @@ dap.adapters.cppdbg = {
   command = vim.fn.stdpath('data') .. '/mason/packages/cpptools/extension/debugAdapters/bin/OpenDebugAD7',
 }
 
+-- Native DAP adapter, no MI wrapper needed (unlike cppdbg's OpenDebugAD7).
+-- lldb-dap ships with Xcode command line tools / recent LLVM installs.
+dap.adapters.lldb = {
+  type = 'executable',
+  command = '/Applications/Xcode.app/Contents/Developer/usr/bin/lldb-dap',
+  name = 'lldb',
+}
+
 -- apparently not needed, dap picks everything from launch.json
 -- dap.configurations.cpp = {
 --   {
