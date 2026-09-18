@@ -6,6 +6,26 @@
 -- riggrep for find strings in all files: brew install ripgrep
 
 local plugins = {  
+   {
+    "MagicDuck/grug-far.nvim",
+    cmd = "GrugFar",
+    config = function()
+      require("grug-far").setup({
+        windowCreationCommand = "topleft vertical split",
+        windowWidth = 40,
+        openTargetWindow = {
+          preferredLocation = "right",
+        },
+        keymaps = {
+          -- <Tab>/<S-Tab> jump between fields in insert mode,
+          -- <C-n>/<C-p> do the same in normal mode (leaving <Tab>/<S-Tab>
+          -- free there for buffer-cycling keymaps)
+          nextInput = { n = "<C-n>", i = "<Tab>" },
+          prevInput = { n = "<C-p>", i = "<S-Tab>" },
+        },
+    })
+    end,
+  },
   {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",

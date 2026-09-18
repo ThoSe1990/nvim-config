@@ -16,6 +16,9 @@ M.dap = {
   },
   n = {
 
+    -- open search n replace
+    ["<leader>sg"] = { "<cmd> GrugFar<CR>", "Open search and replace window to the left" },
+
     -- neotree + oil / browsing files
     ["-"] = {
       function()
