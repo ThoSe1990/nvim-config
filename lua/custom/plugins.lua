@@ -4,9 +4,36 @@
 -- python langugae server: npm install -g pyright
 -- editorconfig: brew install editorconfig 
 -- riggrep for find strings in all files: brew install ripgrep
+-- debugging: in neovim: :MasonInstall cpptools
 
 local plugins = {  
-   {
+  {
+    "stevearc/conform.nvim",
+    lazy = false,
+    opts = {
+      formatters_by_ft = {
+        cpp = { "clang-format" },
+        c = { "clang-format" },
+      },
+      formatters = {
+        ["clang-format"] = { command = "/usr/bin/clang-format" },
+      },
+      format_on_save = {
+        timeout_ms = 1000,
+        lsp_format = "never",
+      },
+    },
+  },
+  {
+      "MeanderingProgrammer/render-markdown.nvim",
+      ft = "markdown",
+      opts = {},
+      dependencies = {
+        "nvim-treesitter/nvim-treesitter",
+        "nvim-tree/nvim-web-devicons",
+      },
+  },
+  {
     "MagicDuck/grug-far.nvim",
     cmd = "GrugFar",
     config = function()
@@ -93,39 +120,6 @@ local plugins = {
     "theHamsta/nvim-dap-virtual-text",
     dependencies = { "mfussenegger/nvim-dap" },
     config = true,
-  },
-  {
-    "nvimtools/none-ls.nvim",
-    event = { "BufReadPre", "BufNewFile" },
-    config = function()
-      local null_ls = require("null-ls")
-      local augroup = vim.api.nvim_create_augroup("LspFormatting", { clear = true })
-
-      null_ls.setup({
-        sources = {
-          null_ls.builtins.formatting.clang_format.with({
-            filetypes = { "c", "cc", "cpp", "h", "hpp" },
-          }),
-        },
-        on_attach = function(client, bufnr)
-          if client.supports_method("textDocument/formatting") then
-            vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
-            vim.api.nvim_create_autocmd("BufWritePre", {
-              group = augroup,
-              buffer = bufnr,
-              callback = function()
-                vim.lsp.buf.format({
-                  bufnr = bufnr,
-                  filter = function(c)
-                    return c.name == "null-ls"
-                  end,
-                })
-              end,
-            })
-          end
-        end,
-      })
-    end,
   },
   {
     "sindrets/diffview.nvim",

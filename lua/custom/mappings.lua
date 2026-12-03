@@ -28,6 +28,9 @@ M.dap = {
     },
     ["_"] = {"<cmd> Neotree reveal left<CR>"},
 
+    -- toggle markdown
+    ["<leader>mt"] = { "<cmd> RenderMarkdown toggle<CR>", "Toggle markdown rendering" },
+
     -- cursor movement 
     ["L"] = { "g_", "Move cursor to the end of a line" },
     ["H"] = { "^", "Move cursor to the beginning of a line" },
